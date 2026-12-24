@@ -132,8 +132,12 @@ The system will apply the following business rules supplied or confirmed by the 
 **6.3 Standard Soybean Quality**
 - The standard quality benchmark is 10% moisture and 2% foreign matter (FM).
 - Each full percentage point above either standard attracts a 1% weight deduction.
+- Moisture and FM deductions will be calculated separately and added together before being applied once to the recorded net weight.
+- For example, moisture of 12% and FM of 4% result in a combined 4% deduction.
+- Only complete percentage points above each standard will count towards the deduction.
 - Records showing moisture as "wet" will be interpreted as 14% moisture and flagged for review.
-- The method for combining moisture and FM deductions when both exceed their standards will be documented in the project decision log before implementation.
+- Records missing moisture or FM measurements will follow the treatment documented in Decision 002 of the project decision log.
+- The combined deduction method is a project team decision documented in Decision 003.
 
 **6.4 Soybean Variety**
 - Yellow and black soybean records will be analysed separately.
@@ -353,12 +357,12 @@ The following items require documented treatment or further clarification before
 - Agent commission of ₹15 per quintal applies only to mandi purchases involving an agent. No commission will be applied to mandi purchases without an agent.
 
 **13.2 Remaining Project Team Decisions**
-- Define and document the treatment of missing moisture and foreign matter values.
-- Define and document the calculation method when both moisture and foreign matter exceed their respective standards.
-- Document naming conventions and standardisation rules.
-- Document how unresolved market mappings and missing public market observations will be handled.
+- The treatment of missing moisture and foreign matter values is documented in Decision 002 of the project decision log.
+- The method for combining moisture and foreign matter deductions is documented in Decision 003. Both deductions will be added together and applied once to the recorded net weight.
+- Naming conventions and standardisation rules will be documented.
+- Unresolved market mappings and missing public market observations will be documented and handled according to the project data quality procedures.
 
-All decisions and their reasons will be recorded in the project decision log. No unresolved assumption will be presented as a confirmed client requirement.
+All project team decisions will be recorded in the decision log and applied consistently throughout the analysis.
 
 ## 14. Client Review and Approval
 
