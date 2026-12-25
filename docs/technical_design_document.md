@@ -95,6 +95,7 @@ The data processing workflow will follow these stages:
 - Convert purchase quantities into quintals, using the agreed conversion of 60 kg per bag.
 - Apply the agreed rate interpretation: rates below ₹100 are treated as rupees per kilogram, while rates of ₹100 or more are treated as rupees per quintal.
 - Keep yellow and black soybean records separate.
+- Standardise moisture and foreign matter (FM) measurements as percentages so that quality measurements are consistent across all purchase records.
 
 **5.3 Data Validation**
 - Check that required columns are present and that values follow the expected formats.
@@ -103,8 +104,10 @@ The data processing workflow will follow these stages:
 - Stop the processing workflow with a clear error message if required structural checks fail.
 
 **5.4 Duplicate and Test Record Handling**
-- Identify exact duplicate records and suspected test records.
+
+- Identify exact duplicate records and test records.
 - Retain one copy of an exact duplicate and set aside the additional copies with documented reasons.
+- Set aside identified test records and document the reasons for their exclusion.
 - Keep a record of all excluded records and the reasons for exclusion.
 
 **5.5 Data Correction and Reconciliation**
@@ -198,77 +201,41 @@ The project will integrate public soybean market data from Agmarknet for the Ind
 
 ## 8. Proposed Data Model
 
-The project will organise the processed data into related tables to support analysis, reporting and dashboard development.
+The analytical data model below is a **proposed team assumption**, as the client has asked the team to record its proposed table structure in the decision log and technical design document.
 
-**8.1 Purchases Table**
-- Contains the cleaned purchase transaction records.
-- Includes transaction date, purchase quantity, rate, purchase value, soybean variety, quality measurements, buy point and relevant reference codes.
+The proposed model will contain the following tables:
 
-**8.2 Farmers Table**
-- Contains farmer reference codes required for analysis.
-- Farmer names and phone numbers will remain restricted to the original client files and will not be exposed in analytical outputs.
+1. **Purchases:** Individual soybean purchase records, including purchase date, quantity, rate, quality measurements, buy point, market and agent codes where applicable.
+2. **Farmers:** Farmer reference records using farmer codes only. Farmer names and phone numbers will not be included in analytical outputs.
+3. **Agents:** Agent reference records using agent codes only.
+4. **Buy Points:** Reference records identifying plant-gate and mandi purchase locations.
+5. **Calendar:** Date reference table to support daily, weekly and monthly analysis.
+6. **Daily Public Prices:** Daily soybean market prices and arrivals for Indore and Dewas, including minimum, maximum and modal prices.
+7. **Data Quality Log:** Records of validation issues, corrections, excluded records and reasons for exclusion.
 
-**8.3 Agents Table**
-- Contains agent reference codes and other necessary non-personal reference information.
-- Agent identities will be represented using codes in reports and dashboard outputs.
+The tables will be connected using appropriate identifiers, such as purchase date, farmer code, agent code, buy-point code and market.
 
-**8.4 Buy Points Table**
-- Contains the relevant purchase locations, including plant-gate and mandi locations such as Indore and Dewas.
+This structure is intended to support the reporting requirements in the BRD while maintaining data consistency and protecting farmer information.
 
-**8.5 Calendar Table**
-- Contains standardised calendar dates and date attributes to support daily, monthly and weekly analysis.
+**Status:** Proposed team assumption, documented for client review. The final structure may be adjusted if the client provides further direction.
 
-**8.6 Daily Public Prices Table**
-- Contains daily public market prices and arrivals for the relevant markets and soybean varieties.
-- Includes source and date information to support traceability.
+## 9. Proposed Dashboard Design
 
-**8.7 Data Quality Log**
-- Records validation issues, corrections, duplicate or test records set aside, unresolved issues and the number of affected rows.
+The dashboard layout below is a **proposed team assumption** based on the reporting requirements in the BRD. The client has asked the team to document its proposed dashboard structure in the decision log and technical design document.
 
-**8.8 Data Relationships and Measures**
-- Tables will be linked using appropriate transaction dates, farmer codes, agent codes, buy-point codes and other reference keys.
-- Business measures such as purchase quantity, quality-adjusted price, mandi landed cost and below-MSP purchase share will be defined centrally and reused across the dashboard and reports.
+The proposed dashboard will contain the following sections:
 
-## 9. Dashboard Design
+1. **Procurement Overview:** Total purchase quantity, total purchase value, average purchase rate and purchase trends.
+2. **Gate vs Mandi Cost Comparison:** Comparison of plant-gate purchase costs against mandi landed costs, including applicable mandi fees, transport and agent commission.
+3. **MSP Analysis:** Comparison of eligible yellow soybean purchase prices against the official Minimum Support Price (MSP), including the weekly share of purchases below MSP.
+4. **Quality and Deduction Analysis:** Analysis of moisture, foreign matter (FM), quality deductions and records where deductions differ from the applicable business rules.
+5. **Market Trends:** Daily soybean modal prices and arrivals for Indore and Dewas, with Indore modal prices used as the main comparison reference.
+6. **Payment Analysis:** Analysis of the number of days taken to pay farmers, where the required payment information is available.
+7. **Weekly Gate vs Mandi Quality Comparison:** Compare the quality of plant-gate and mandi soybean purchases by week, including moisture and foreign matter (FM).
 
-The project will deliver a mobile-friendly, interactive management dashboard using Streamlit.
+The dashboard will be developed using Streamlit and designed to be usable on both desktop and mobile screens.
 
-The dashboard will present procurement performance, market comparisons and data quality insights through the following sections:
-
-**9.1 Procurement Overview**
-- Total soybean quantity purchased.
-- Total purchase value.
-- Purchase volume and value trends over time.
-- Breakdown of purchases by buy point and soybean variety.
-
-**9.2 Gate vs Mandi Cost Comparison**
-- Compare plant-gate purchase costs with mandi landed costs.
-- Include applicable mandi fees, transportation and agent commission.
-- Compare prices on the standard quality basis of 10% moisture and 2% foreign matter.
-
-**9.3 MSP Analysis**
-- Compare eligible yellow soybean purchase prices against the official MSP.
-- Show purchases below MSP.
-- Present the weekly share of eligible purchases below MSP.
-
-**9.4 Quality and Deduction Analysis**
-- Analyse moisture and foreign matter levels.
-- Compare recorded deductions with deductions expected under the agreed business rules.
-- Identify transactions where recorded deductions differ from the expected deductions.
-- Compare gate and mandi purchase quality by week.
-
-**9.5 Market Trends**
-- Show daily soybean modal prices and arrivals for Indore and Dewas.
-- Compare relevant purchase prices with public market prices.
-- Clearly identify missing market observations.
-
-**9.6 Payment Analysis**
-- Show the number of days taken to pay farmers where the required purchase and payment dates are available.
-
-**9.7 Usability**
-- Provide clear labels, filters and charts for management decision-making.
-- Support desktop and mobile viewing.
-- Exclude farmer names, phone numbers and other restricted personal information from dashboard displays.
+**Status:** Proposed team assumption, documented for client review. The final dashboard layout may be adjusted based on client feedback.
 
 ## 10. Privacy and Security
 
@@ -297,37 +264,24 @@ The project will apply appropriate safeguards to protect client data and persona
 
 ## 11. Testing and Reproducibility
 
-The project will include automated checks and documented procedures to ensure that data processing and analytical calculations are accurate and repeatable.
+The testing and reproducibility approach below is a **proposed team assumption**, based on the BRD acceptance criteria and the technology requirements. The client has asked the team to document its proposed approach in the decision log and technical design document.
 
-**11.1 Data Validation Tests**
-- Check that all required columns are present in the monthly purchase files.
-- Validate date formats, quantities, purchase rates and other required fields.
-- Check for missing, invalid and inconsistent values.
-- Confirm that structural validation failures stop processing with a clear error message.
+The project will use the following checks:
 
-**11.2 Business Rule Tests**
-- Test the conversion of bags and kilograms into quintals.
-- Test the interpretation and conversion of purchase rates.
-- Test quality adjustments using the agreed moisture and foreign matter rules.
-- Verify mandi landed-cost calculations, including applicable fees, transportation and agent commission.
-- Test MSP comparisons and the identification of purchases below MSP.
-- Check that recorded deductions are compared against expected deductions correctly.
+1. **File and Structure Validation:** Confirm that all twelve monthly files can be loaded and contain the expected columns and data formats.
+2. **Data Quality Checks:** Identify missing values, invalid records, duplicate records and inconsistent entries. Record corrections and exclusions with clear reasons.
+3. **Unit Conversion Checks:** Verify that bag quantities are converted using 1 bag = 60 kg and that purchase rates are converted according to the agreed rate rules.
+4. **Business Rule Checks:** Test quality deductions, mandi fees, transport costs and agent commission against the documented business rules.
+5. **Monthly Reconciliation:** Confirm that every source record is accounted for as loaded, corrected or set aside, with counts reconciling to the original files.
+6. **Manual Calculation Checks:** Independently verify a selected week's gate and mandi landed-cost calculations against the pipeline results.
+7. **MSP Checks:** Verify that eligible yellow soybean purchases below MSP are correctly identified and reported.
+8. **Privacy Checks:** Confirm that farmer names and phone numbers do not appear in dashboards, reports, logs, screenshots or the public-facing project materials.
+9. **Reproducibility Checks:** Run the pipeline at least twice from the supplied source files and confirm that it produces consistent results.
+10. **Clean Environment Testing:** Verify that the project pipeline can be set up and executed successfully on a clean machine using the documented setup instructions.
 
-**11.3 Data Reconciliation**
-- Compare the number of records loaded from each monthly file with the original row counts.
-- Account for records loaded, corrected or set aside.
-- Verify that duplicate and test records are documented.
-- Investigate unexplained differences in record counts.
+The pipeline will be organised so that the processing steps can be repeated without manually editing the original client files.
 
-**11.4 Analytical Accuracy**
-- Manually verify selected purchase transactions and calculations against the original records.
-- Check selected weekly gate-versus-mandi comparisons.
-- Confirm that dashboard figures agree with the underlying processed data.
-
-**11.5 Reproducibility**
-- Document the project setup and execution instructions.
-- Design the processing workflow to run from the original source files without manual data editing.
-- Aim to reproduce the same outputs when the workflow is executed again using the same input data and project configuration.
+**Status:** Proposed team assumption, documented for client review. The final testing approach may be adjusted following client feedback.
 
 ## 12. Project Deliverables
 
@@ -343,26 +297,45 @@ The project will produce the following deliverables:
 8. **Release Note:** A summary of the completed release, its features and any known limitations.
 9. **Demo Video:** A screen-recorded demonstration of the completed solution and its key features.
 
-## 13. Outstanding Decisions and Clarifications
+## 13. Decisions, Assumptions and Outstanding Items
 
-The following items require documented treatment or further clarification before the relevant calculations are finalised.
+This section separates confirmed client instructions from decisions and assumptions made by the project team.
 
-**13.1 Confirmed Client Clarifications**
-- Records showing moisture as "wet" will be interpreted as 14% moisture and flagged.
-- Black soybean purchases will be analysed separately from yellow soybean purchases.
-- Exact duplicate records will be reduced to one retained record, with additional copies set aside and documented.
-- Where market details are blank, the team will use available information to identify the market and flag records that remain unresolved.
-- Missing moisture and foreign matter values will be handled using a documented team decision.
-- The method for combining moisture and foreign matter deductions when both exceed their standards will be documented in the project decision log.
-- Agent commission of ₹15 per quintal applies only to mandi purchases involving an agent. No commission will be applied to mandi purchases without an agent.
+### 13.1 Confirmed Client Clarifications
 
-**13.2 Remaining Project Team Decisions**
-- The treatment of missing moisture and foreign matter values is documented in Decision 002 of the project decision log.
-- The method for combining moisture and foreign matter deductions is documented in Decision 003. Both deductions will be added together and applied once to the recorded net weight.
-- Naming conventions and standardisation rules will be documented.
-- Unresolved market mappings and missing public market observations will be documented and handled according to the project data quality procedures.
+The following points have been confirmed by the client:
 
-All project team decisions will be recorded in the decision log and applied consistently throughout the analysis.
+1. Records marked "wet" should use 14% moisture and be flagged.
+2. Black soybean should be analysed separately and not compared against yellow soybean prices.
+3. For duplicate records, retain one valid record and set aside the others with reasons.
+4. Where the market is blank, use the best available details to identify it and flag records that cannot be placed.
+5. The original twelve monthly files must remain unchanged. Processing must be carried out on working copies.
+6. Corrections, duplicates and invalid records must be documented, with valid records retained.
+7. Agmarknet is an acceptable primary source for Indore and Dewas market data. Any alternative source used to fill gaps must be documented.
+8. Agent commission of ₹15 per quintal applies only to mandi purchases where an agent is involved. No commission applies where there is no agent.
+
+### 13.2 Project Team Decisions
+
+The following decisions have been documented in the project decision log based on client guidance:
+
+1. Records with missing moisture or foreign matter values will be retained and flagged rather than assigned estimated values. They will be excluded only from calculations that require the missing quality measurement.
+2. The combined moisture and foreign matter deduction will follow the additive method documented in the decision log, pending consistency review.
+3. Naming conventions and standardisation rules will be documented and applied consistently.
+4. Unclear market mappings and missing market observations will be flagged and documented rather than silently assumed or replaced.
+
+### 13.3 Proposed Team Assumptions for Client Review
+
+The client asked the team to propose and document the following items:
+
+1. **Data Model:** The proposed analytical table structure described in Section 8.
+2. **Dashboard Layout:** The proposed dashboard sections described in Section 9.
+3. **Testing and Reproducibility:** The proposed validation and testing approach described in Section 11.
+
+These are team proposals, not confirmed client approvals. They remain open for client review.
+
+### 13.4 Outstanding Items
+
+Any unresolved data issues, market mappings, missing observations or changes to the proposed design will be recorded in the project decision log and communicated to the client where necessary.
 
 ## 14. Client Review and Approval
 

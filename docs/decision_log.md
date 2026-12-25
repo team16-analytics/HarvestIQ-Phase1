@@ -64,3 +64,68 @@
 **Reason:** This applies the client's stated deduction rule transparently without applying a sequential deduction that would produce a different result.
 
 **Status:** Project team decision – pending consistency review.
+
+## Decision 004 – Proposed Analytical Data Model
+
+**Date:** 25 December 2026  
+**Decision source:** Project team assumption following client feedback.
+
+**Issue:** The client has not confirmed the proposed analytical table structure.
+
+**Team assumption:**
+The project will use separate related tables for:
+- Purchases
+- Farmers
+- Agents
+- Buy Points
+- Calendar
+- Daily Public Prices
+- Data Quality Log
+
+These tables will be linked using appropriate reference keys and transaction dates.
+
+**Reason:** This structure is proposed to organise procurement transactions, reference information and public market data for reporting and analysis.
+
+**Status:** Proposed team assumption – subject to client review.
+
+## Decision 005 – Proposed Dashboard Design
+
+**Date:** 25 December 2026  
+**Decision source:** Project team assumption following client feedback.
+
+**Issue:** The client has not yet confirmed the proposed dashboard layout.
+
+**Team assumption:**
+The dashboard will contain:
+- Procurement Overview
+- Gate vs Mandi Cost Comparison
+- MSP Analysis
+- Quality and Deduction Analysis
+- Market Trends
+- Payment Analysis
+
+The dashboard will be developed using Streamlit and designed for desktop and mobile viewing.
+
+**Reason:** The proposed sections are intended to address the analytical and management reporting requirements stated in the BRD.
+
+**Status:** Proposed team assumption – subject to client review.
+
+## Decision 006 – Proposed Testing and Reproducibility Approach
+
+**Date:** 25 December 2026  
+**Decision source:** Project team assumption following client feedback.
+
+**Issue:** The client has not yet confirmed the proposed testing and reproducibility approach.
+
+**Team assumption:**
+The project will use:
+- Automated data validation checks.
+- Business rule and calculation tests.
+- Monthly row-count reconciliation.
+- Manual verification of selected calculations.
+- Documented execution instructions.
+- Repeatable processing from original source files using working copies.
+
+**Reason:** These checks are intended to ensure data accuracy, traceability and consistent project outputs.
+
+**Status:** Proposed team assumption – subject to client review.
