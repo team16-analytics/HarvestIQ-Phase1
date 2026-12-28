@@ -1,0 +1,24 @@
+source_row,transaction_class,original_type,unit,quantity,rate,rate_basis,recorded_amount,expected_amount,difference,market,variety,grade
+23,Purchase,Kharidi,Qtl,18.0,3650.0,Per quintal,59139.0,65700.0,-6561.0,,Kali soya,B
+25,Purchase,Kharidi,Qtl,90.0,4130.0,Per quintal,37144.0,371700.0,-334556.0,Indore mandi,SOYA,Damaged
+48,Purchase,Kharidi,Qtl,30.0,4000.0,Per quintal,11990.0,120000.0,-108010.0,,Soyabean,Good
+84,Purchase,Purchase,Qtl,24.0,3600.0,Per quintal,863690.0,86400.0,777290.0,Dewas mandi,Soyabean,Below FAQ
+98,Purchase,Purchase,Bag,1.0,41.76,Per kg,187899.0,2505.6,185393.4,Indore mandi,Soyabean,Below FAQ
+137,Purchase,Kharidi,Qtl,6.0,4400.0,Per quintal,263700.0,26400.0,237300.0,Dewas mandi,Soyabean,A
+153,Purchase,Kharidi,Qtl,12.0,3790.0,Per quintal,50065.0,45480.0,4585.0,Indore mandi,Black,Damaged
+214,Purchase,Purchase,Qtl,45.0,3770.0,Per quintal,186655.0,169650.0,17005.0,Dewas mandi,Yellow,Below FAQ
+259,Purchase,Purchase,Bag,10.0,41.38,Per kg,248310.0,24828.0,223482.0,Dewas mandi,SOYA,FAQ
+268,Purchase,PUR,Qtl,12.0,4330.0,Per quintal,57118.0,51960.0,5158.0,Plant gate,Black,Good
+291,Purchase,PUR,Qtl,6.0,3540.0,Per quintal,2122.0,21240.0,-19118.0,Dewas mandi,Yellow,Kachra
+316,Purchase,Kharidi,Bag,1.0,4560.0,Per quintal,136688.0,2736.0,133952.0,Dewas mandi,SOYA,FAQ
+370,Purchase,Kharidi,Qtl,6.0,4180.0,Per quintal,22566.0,25080.0,-2514.0,Indore mandi,SOYA,Good
+391,Purchase,Purchase,Qtl,18.0,45.65,Per kg,90377.0,82170.0,8207.0,Dewas mandi,Kali soya,A
+432,Purchase,Kharidi,Qtl,30.0,4000.0,Per quintal,11990.0,120000.0,-108010.0,,Soyabean,Good
+471,Purchase,PUR,Qtl,12.0,4280.0,Per quintal,56547.0,51360.0,5187.0,Dewas mandi,Soybean Yellow,A
+480,Purchase,Kharidi,Qtl,90.0,3910.0,Per quintal,316349.0,351900.0,-35551.0,Dewas mandi,JS-9560,B
+514,Purchase,Kharidi,Bag,30.0,35.68,Per kg,70649.0,64224.0,6425.0,Dewas mandi,SOYA,Damaged
+535,Purchase,PUR,Qtl,45.0,4120.0,Per quintal,1856210.0,185400.0,1670810.0,,Kali soya,Below FAQ
+540,Sale,Oil Sale,Qtl,288.0,4180.0,Per quintal,1323060.0,1203840.0,119220.0,Own plant,SOYA,Kachra
+542,Purchase,Kharidi,Bag,1.0,39.4,Per kg,47278.0,2364.0,44914.0,Indore mandi,Black,FAQ
+559,Purchase,PUR,Qtl,45.0,38.84,Per kg,17478.0,174780.0,-157302.0,,Yellow,B
+595,Purchase,Purchase,Kg,1800.0,4420.0,Per quintal,7952.0,79560.0,-71608.0,Dewas mandi,Kali soya,A

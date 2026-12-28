@@ -1,0 +1,17 @@
+source_row,classification,proposed_action,reason
+27,EXACT DUPLICATE,RETAIN,First occurrence retained
+506,EXACT DUPLICATE,SET ASIDE,Extra exact duplicate row
+48,EXACT DUPLICATE,RETAIN,First occurrence retained
+432,EXACT DUPLICATE,SET ASIDE,Extra exact duplicate row
+98,NON-IDENTICAL REPEATED NUMBER,PENDING SOURCE VERIFICATION,Same recorded amount across repeated transaction number. Quantity 1; calculated amount 2505.60. Original ledger verification required.
+317,NON-IDENTICAL REPEATED NUMBER,PENDING SOURCE VERIFICATION,Same recorded amount across repeated transaction number. Quantity 75; calculated amount 187920.00. Original ledger verification required.
+267,NON-IDENTICAL REPEATED NUMBER,PENDING SOURCE VERIFICATION,Same recorded amount across repeated transaction number. Quantity 20; calculated amount 47280.00. Original ledger verification required.
+542,NON-IDENTICAL REPEATED NUMBER,PENDING SOURCE VERIFICATION,Same recorded amount across repeated transaction number. Quantity 1; calculated amount 2364.00. Original ledger verification required.
+275,EXACT DUPLICATE,RETAIN,First occurrence retained
+380,EXACT DUPLICATE,SET ASIDE,Extra exact duplicate row
+287,EXACT DUPLICATE,RETAIN,First occurrence retained
+376,EXACT DUPLICATE,SET ASIDE,Extra exact duplicate row
+316,NON-IDENTICAL REPEATED NUMBER,PENDING SOURCE VERIFICATION,Same recorded amount across repeated transaction number. Quantity 1; calculated amount 2736.00. Original ledger verification required.
+521,NON-IDENTICAL REPEATED NUMBER,PENDING SOURCE VERIFICATION,Same recorded amount across repeated transaction number. Quantity 50; calculated amount 136800.00. Original ledger verification required.
+442,EXACT DUPLICATE,RETAIN,First occurrence retained
+605,EXACT DUPLICATE,SET ASIDE,Extra exact duplicate row

@@ -1,0 +1,24 @@
+source_row,original_type,market,recorded_amount,expected_amount,pay_date
+23,Kharidi,,59139.0,65700.0,29-12-2025
+25,Kharidi,Indore mandi,37144.0,371700.0,4-Dec-25
+48,Kharidi,,11990.0,120000.0,28/12/25
+84,Purchase,Dewas mandi,863690.0,86400.0,2025-12-22
+98,Purchase,Indore mandi,187899.0,2505.6,21/12/25
+137,Kharidi,Dewas mandi,263700.0,26400.0,14-12-2025
+153,Kharidi,Indore mandi,50065.0,45480.0,2025-12-18
+214,Purchase,Dewas mandi,186655.0,169650.0,16-12-2025
+259,Purchase,Dewas mandi,248310.0,24828.0,2025-12-07
+268,PUR,Plant gate,57118.0,51960.0,02-01-2026
+291,PUR,Dewas mandi,2122.0,21240.0,2025-12-21
+316,Kharidi,Dewas mandi,136688.0,2736.0,27/12/25
+370,Kharidi,Indore mandi,22566.0,25080.0,2025-12-23
+391,Purchase,Dewas mandi,90377.0,82170.0,14-Dec-25
+432,Kharidi,,11990.0,120000.0,28/12/25
+471,PUR,Dewas mandi,56547.0,51360.0,08/12/25
+480,Kharidi,Dewas mandi,316349.0,351900.0,11-12-2025
+514,Kharidi,Dewas mandi,70649.0,64224.0,30-Dec-25
+535,PUR,,1856210.0,185400.0,3-Jan-26
+540,Oil Sale,Own plant,1323060.0,1203840.0,2025-12-24
+542,Kharidi,Indore mandi,47278.0,2364.0,11/12/25
+559,PUR,,17478.0,174780.0,2026-01-04
+595,Purchase,Dewas mandi,7952.0,79560.0,27/12/25
