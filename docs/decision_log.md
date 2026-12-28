@@ -1,5 +1,6 @@
 # HARVESTIQ – PROJECT DECISION LOG
 
+**Version:** 0.4 – Updated Following Client Approval  
 **Client:** Malwa Soya Processors Pvt. Ltd.  
 **Project:** Soybean Procurement Analytics – HarvestIQ Phase 1  
 **Prepared by:** LogicVeda Technologies  
@@ -20,9 +21,9 @@ Each decision is documented to maintain consistency between the technical design
 
 **Decision:**
 
-Agent commission will be applied at ₹15 per quintal only to mandi purchases where an agent is involved in the transaction.
+Agent commission will be applied at Rs 15 per quintal only to mandi purchases where an agent is involved in the transaction.
 
-- Mandi purchases involving an agent will include ₹15 per quintal agent commission.
+- Mandi purchases involving an agent will include Rs 15 per quintal agent commission.
 - Mandi purchases without an agent will not include agent commission.
 - Plant-gate purchases will not include agent commission.
 
@@ -39,10 +40,10 @@ The landed-cost calculation will check the purchase type and agent involvement b
 ## Decision 002: Treatment of Missing Moisture and Foreign Matter Values
 
 **Date:** 28 December 2026  
-**Category:** Project team decision based on client guidance  
-**Status:** Documented
+**Category:** Proposed team assumption  
+**Status:** Documented as an assumption
 
-**Decision:**
+**Assumption:**
 
 Records with missing moisture or foreign matter (FM) measurements will not be assigned estimated or assumed values.
 
@@ -50,14 +51,15 @@ Records with missing moisture or foreign matter (FM) measurements will not be as
 - Affected records will be flagged in the data quality log.
 - Records will be excluded only from calculations that require the missing measurement.
 - Such records may still be included in other analyses where the missing measurement is not required.
+- No missing value will be imputed without an approved rule.
 
 **Reason:**
 
-The team will avoid introducing unsupported quality measurements into the dataset and calculations.
+The team intends to avoid introducing unsupported quality measurements into the dataset and calculations.
 
 **Implementation:**
 
-Missing moisture and FM values will be identified during validation and documented. Their treatment will be consistent across the analytical datasets and reports.
+Missing moisture and FM values will be identified during validation and documented. Their treatment will be consistent across the analytical datasets and reports. This remains a team assumption rather than a client-confirmed decision.
 
 ---
 
@@ -100,7 +102,7 @@ This approach provides a consistent method for calculating the combined effect o
 
 **Implementation:**
 
-The calculation will be implemented centrally and applied consistently across relevant processing, reporting and dashboard calculations.
+The calculation will be implemented centrally and applied consistently across relevant processing, reporting and dashboard calculations. The combined deduction method remains a team working assumption and is not a separately confirmed client formula.
 
 ---
 
@@ -108,7 +110,7 @@ The calculation will be implemented centrally and applied consistently across re
 
 **Date:** 28 December 2026  
 **Category:** Proposed team assumption  
-**Status:** Pending client review
+**Status:** Pending implementation review
 
 **Decision:**
 
@@ -130,7 +132,7 @@ A structured analytical model will support consistent data processing, reporting
 
 The proposed tables will be connected using appropriate identifiers, including purchase dates, farmer codes, agent codes, buy-point codes and market information.
 
-The final structure may be adjusted following client feedback or further understanding of the supplied data.
+The final structure may be adjusted following further understanding of the supplied data.
 
 ---
 
@@ -138,7 +140,7 @@ The final structure may be adjusted following client feedback or further underst
 
 **Date:** 28 December 2026  
 **Category:** Proposed team assumption  
-**Status:** Pending client review
+**Status:** Pending implementation review
 
 **Decision:**
 
@@ -159,7 +161,7 @@ The proposed dashboard structure is intended to present the main procurement and
 
 The dashboard will be designed for both desktop and mobile use.
 
-The proposed layout remains subject to client review and may be adjusted following feedback.
+The proposed layout may be adjusted following implementation findings and further client feedback.
 
 ---
 
@@ -167,7 +169,7 @@ The proposed layout remains subject to client review and may be adjusted followi
 
 **Date:** 28 December 2026  
 **Category:** Proposed team assumption  
-**Status:** Pending client review
+**Status:** Pending implementation review
 
 **Decision:**
 
@@ -175,7 +177,7 @@ The team proposes the following testing and reproducibility procedures:
 
 1. **File and Structure Validation:** Confirm that all twelve monthly files can be loaded and contain the expected columns and data formats.
 2. **Data Quality Checks:** Identify missing values, invalid records, duplicate records and inconsistent entries. Document corrections and exclusions with clear reasons.
-3. **Unit Conversion Checks:** Verify that bag quantities are converted using 1 bag = 60 kg and purchase rates follow the agreed rate interpretation.
+3. **Unit Conversion Checks:** Verify that bag quantities are converted using 1 bag = 60 kg and purchase rates follow the working rate interpretation.
 4. **Business Rule Checks:** Test quality deductions, mandi fees, transportation costs and agent commission against the documented business rules.
 5. **Monthly Reconciliation:** Confirm that every source record is accounted for as loaded, corrected or set aside, with counts reconciling to the original files.
 6. **Manual Calculation Checks:** Independently verify selected gate and mandi landed-cost calculations against the processing results.
@@ -189,7 +191,7 @@ These procedures are intended to establish the reliability, accuracy and repeata
 
 **Implementation:**
 
-Testing will be carried out during implementation. The final testing approach may be adjusted following client feedback.
+Testing will be carried out during implementation. The testing approach will be documented alongside the results and any limitations identified.
 
 ---
 
@@ -206,7 +208,9 @@ The standard quality basis for soybean comparisons is:
 - Moisture: 14%.
 - Foreign matter (FM): 2%.
 
-The previous 10% moisture benchmark is superseded and must not be used as the standard comparison basis.
+The 14% moisture benchmark is the applicable standard moisture basis for gate and mandi comparisons.
+
+The 2% foreign matter benchmark applies separately to foreign-matter measurements. It does not replace, reduce, override or change the 14% moisture rule.
 
 Additional quality and classification instructions:
 
@@ -214,7 +218,6 @@ Additional quality and classification instructions:
 2. Dagi (stained beans) will be classified as Below FAQ.
 3. Yellow and black soybean records will be analysed separately.
 4. Black soybean purchases will not be compared against yellow soybean market prices or yellow soybean MSP.
-5. Quality-adjusted price comparisons will use the standard basis of 14% moisture and 2% FM.
 
 **Reason:**
 
@@ -222,7 +225,7 @@ These instructions reflect the client's clarification of the required soybean qu
 
 **Implementation:**
 
-The corrected quality benchmarks and classifications will be applied consistently in the technical design, data processing, calculations, reports and dashboard.
+The corrected quality benchmarks and classifications will be applied consistently in the technical design, data processing, calculations, reports and dashboard. Moisture and foreign matter will be treated as separate quality measurements.
 
 ---
 
@@ -358,9 +361,9 @@ Mandi landed cost will include the applicable purchase value and additional char
 The applicable charges are:
 
 1. **Mandi Fee:** 1.5% of purchase value.
-2. **Indore Transportation:** ₹40 per quintal.
-3. **Dewas Transportation:** ₹60 per quintal.
-4. **Agent Commission:** ₹15 per quintal only where an agent is involved in the mandi transaction.
+2. **Indore Transportation:** Rs 40 per quintal.
+3. **Dewas Transportation:** Rs 60 per quintal.
+4. **Agent Commission:** Rs 15 per quintal only where an agent is involved in the mandi transaction.
 
 No agent commission will be applied to mandi purchases without an agent or to plant-gate purchases.
 
@@ -378,23 +381,25 @@ The processing calculations will include the applicable charges when determining
 
 **Date:** 28 December 2026  
 **Category:** Client instruction and project control  
-**Status:** Active
+**Status:** Design approved – first data slice pending client confirmation
 
 **Decision:**
 
-The project team will not proceed beyond the initial data slice until the client has provided written approval of the revised technical design document.
+The client has approved the revised design based on the clarifications provided by the project team.
+
+The team is authorised to proceed with the first data slice only.
 
 **Reason:**
 
-The client has requested the revised technical design document and matching decision log for review before further implementation.
+The client has confirmed that the main design requirements have been addressed and approved the design, while retaining the requirement to review and confirm the first data slice before wider implementation.
 
 **Implementation:**
 
-- Submit the revised technical design document to the client.
-- Ensure the decision log reflects the same business rules, clarifications and proposed assumptions.
-- Provide the client with the updated document link.
-- Await written approval before proceeding beyond the initial data slice.
-- Record any further client feedback or changes in this decision log and update the technical design where necessary.
+- Proceed with the first data slice using a working copy of the relevant source data.
+- Apply the approved business rules and documented team assumptions.
+- Record data-quality findings, corrections, exclusions and validation results.
+- Submit the completed first data slice and supporting findings to the client.
+- Await the client's confirmation of the first data slice before proceeding with the remaining data processing or wider implementation.
 
 ---
 
