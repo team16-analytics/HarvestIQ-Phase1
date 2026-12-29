@@ -25,17 +25,33 @@ The original source files were preserved. December was processed using a separat
 | Records measured in Bag | 116 |
 | Records measured in Kg | 58 |
 
+### Purchase channel breakdown
+
+| Purchase channel | Records | Quantity (Qtl) | Recorded amount (₹) |
+|---|---:|---:|---:|
+| Indore mandi | 150 | 5,233.2 | 21,006,620 |
+| Dewas mandi | 131 | 4,449.6 | 19,363,835 |
+| Plant gate | 136 | 4,071.0 | 16,523,892 |
+| Market not stated | 143 | 5,139.0 | 21,999,422 |
+| **Total** | **560** | **18,892.8** | **78,893,769** |
+
+The 143 records with no stated market are kept as a separate category. They are not assigned to plant gate or mandi purchases.
+
 Transaction classes were assigned while preserving the original transaction type.
 
-## 3. Unit standardisation
+## 3. Purchase-cost comparison basis
 
-The following conversions were applied:
+The client confirmed the following cost components for the first-slice gate-versus-mandi comparison:
 
-- 1 Bag = 60 kg
-- 1 Kg = 1 kg
-- 1 Qtl = 100 kg
+- Mandi fee: 1.5% for mandi purchases.
+- Indore transport: ₹40 per quintal.
+- Dewas transport: ₹60 per quintal.
+- Agent commission: ₹15 per quintal, only where an agent is involved.
+- Plant-gate purchases: no mandi fee, mandi transport or mandi agent commission.
 
-Standardised quantities were added to the working dataset. Original quantity and unit fields were retained.
+The 143 purchases with no stated market remain separate and are excluded from the gate-versus-mandi comparison until their purchase channel is clarified.
+
+These rules are used for the December 2025 first-slice comparison only. No other monthly files are to be processed before client confirmation.
 
 ## 4. Amount validation
 
@@ -70,18 +86,28 @@ See `december_duplicate_review.csv`.
 
 ## 6. Quality review
 
-Moisture and foreign-matter fields were reviewed for the amount-exception records.
+The client-confirmed quality benchmarks are:
 
-The project quality basis is:
+- Moisture: 14%.
+- Foreign matter: 2%.
 
-- Moisture: 14%
-- Foreign matter: 2%
+These benchmarks are assessed independently. The 2% foreign-matter benchmark does not change, replace or override the 14% moisture rule.
 
-Missing quality values were not imputed. The term "wet" was interpreted as 14% and flagged according to the current decision log.
+Rows described as "wet" are interpreted as 14% moisture and flagged.
 
-No quality-based deductions or amount adjustments were applied. The available information does not establish a confirmed relationship between the quality observations and the amount exceptions.
+Missing measurements remain missing and are flagged:
+- 120 records have missing moisture values.
+- 137 records have missing foreign-matter values.
 
-See `december_exception_quality_review.csv`.
+Missing values are documented as a working assumption, not a client-confirmed decision. No missing values are imputed.
+
+Records are excluded only from calculations requiring the missing measurement. No unconfirmed combined quality deduction method is applied.
+
+Dagi is classified as Below FAQ. Black soybean remains separately identified and is not combined with yellow soybean for price or MSP comparisons.
+
+No quality-based amount adjustments have been applied to the 23 amount exceptions.
+
+See `docs/decision_log.md` for the documented rules and assumptions.
 
 ## 7. Payment-date and remarks review
 
@@ -99,13 +125,15 @@ See `december_exception_payment_review.csv`.
 
 ## 8. Outstanding items
 
-The following items require review or confirmation:
+The following items remain open:
 
 1. Verify the six non-identical repeated-number records against the original ledger or obtain client confirmation.
-2. Confirm the proposed treatment of the five extra exact duplicate rows.
-3. Obtain clarification for the 23 amount exceptions where required.
-4. Confirm any applicable quality-related deduction or adjustment rules before applying them.
-5. Complete the remaining project outputs, including the Daily Purchase Register, market-price comparison and dashboard.
+2. Confirm the proposed treatment of the five extra exact-duplicate rows.
+3. Review the 23 amount exceptions using the completed exception register. Their causes remain unconfirmed where supporting evidence is unavailable.
+4. Confirm any quality-related deduction or adjustment formula before applying it. The 14% moisture and 2% foreign-matter benchmarks remain separate.
+5. Complete the remaining first-slice outputs, including the Daily Purchase Register, market-price comparison and dashboard.
+
+Further monthly files must not be processed until the client confirms the December 2025 data slice.
 
 ## 9. Data protection and traceability
 
