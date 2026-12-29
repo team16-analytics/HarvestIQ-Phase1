@@ -40,10 +40,10 @@ The landed-cost calculation will check the purchase type and agent involvement b
 ## Decision 002: Treatment of Missing Moisture and Foreign Matter Values
 
 **Date:** 28 December 2026  
-**Category:** Proposed team assumption  
-**Status:** Documented as an assumption
+**Category:** Working assumption  
+**Status:** Pending client confirmation
 
-**Assumption:**
+**Working assumption:**
 
 Records with missing moisture or foreign matter (FM) measurements will not be assigned estimated or assumed values.
 
@@ -55,11 +55,13 @@ Records with missing moisture or foreign matter (FM) measurements will not be as
 
 **Reason:**
 
-The team intends to avoid introducing unsupported quality measurements into the dataset and calculations.
+To avoid introducing unsupported quality measurements into the dataset and calculations.
 
 **Implementation:**
 
-Missing moisture and FM values will be identified during validation and documented. Their treatment will be consistent across the analytical datasets and reports. This remains a team assumption rather than a client-confirmed decision.
+Missing moisture and FM values will be identified during validation and documented. Their treatment will be consistent across the analytical datasets and reports.
+
+This remains a working assumption pending client confirmation and is not an approved client decision.
 
 ---
 
@@ -211,6 +213,8 @@ The standard quality basis for soybean comparisons is:
 The 14% moisture benchmark is the applicable standard moisture basis for gate and mandi comparisons.
 
 The 2% foreign matter benchmark applies separately to foreign-matter measurements. It does not replace, reduce, override or change the 14% moisture rule.
+
+The moisture and foreign matter benchmarks are assessed independently. The 14% moisture rule remains unchanged regardless of the 2% foreign matter benchmark.
 
 Additional quality and classification instructions:
 
